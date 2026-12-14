@@ -5930,7 +5930,7 @@ body{font:400 1rem/1.65 var(--font);letter-spacing:-.015em;background:var(--page
 .view{max-width:1300px;width:100%;margin:0 auto}
 /* 카드 · 버튼 모양 (v3.3: 카드 1rem · 버튼 0.75rem · 터치 2.75rem) */
 .block,.h-card{border-radius:var(--r-lg)}
-.btn{border-radius:0.75rem;min-height:2.75rem;font-weight:600}
+.btn{border-radius:0.75rem;min-height:3rem;font-weight:600;gap:0.5rem} /* ADS v1.0: 기본 높이 48 · 아이콘 간격 8 */
 @media (max-width:899px) and (min-width:720px){
   /* 좁은 태블릿: 왼쪽 메뉴는 그대로, 본문은 한 열 */
   .side{display:flex}
@@ -6001,7 +6001,7 @@ a.v3-row:hover b,button.v3-row:hover b{color:var(--accent-2)}
 .v3-seg{display:flex;gap:0.25rem;padding:0.25rem;border-radius:0.75rem;background:var(--soft-2);overflow:auto}
 .v3-seg>button,.v3-seg>a{flex:1;white-space:nowrap;min-height:2.5rem;padding:0.4375rem 0.5625rem;border:0;border-radius:0.5625rem;background:none;font-size:0.875rem;color:var(--muted);text-align:center;display:grid;place-items:center;cursor:pointer;font-family:inherit}
 .v3-seg>[aria-pressed="true"],.v3-seg>[aria-current="page"],.v3-seg>[aria-selected="true"],.v3-seg>[aria-checked="true"]{background:var(--bg);color:var(--accent-2);font-weight:650;box-shadow:0 1px 0.25rem rgba(0,0,0,.04)}
-.v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.4375rem;min-height:2.75rem;padding:0.625rem 0.9375rem;border-radius:0.75rem;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:0.9375rem;font-weight:600;line-height:1.35;text-align:center}
+.v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0.625rem 1rem;border-radius:0.75rem;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font-size:0.9375rem;font-weight:600;line-height:1.35;text-align:center}
 .v3-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .v3-btn.soft{background:var(--accent-soft);border-color:transparent;color:var(--accent-2)}
 .v3-btn.ghost{background:none;border-color:transparent;color:var(--accent-2)}
@@ -6818,6 +6818,140 @@ a.v3-row:hover b,button.v3-row:hover b{color:var(--accent-2)}
   .plan3 .pl-views{flex:1;min-width:0}
 }
 @media (pointer:coarse){ .plan3 .pl-views button{min-height:var(--touch)} }
+
+/* ══ ALZZA Design System v1.0 — 1차 기본 규격 (개발자 문서 2026-12-14) ═══════════════════════
+   색 · 글자 · 여백 · 모서리 · 그림자 값을 디자인 토큰으로 두고, 예전 이름(--brand · --accent · --text …)은 이 토큰을 가리키게 한다.
+   화면 구성 · 기능 · 로고는 바꾸지 않는다. 로고 색(--logo #315BEE)은 원본 그대로 둔다. 보고: docs/ADS-v1-보고.md */
+:root{
+  /* 브랜드 */
+  --c-primary:#4B5CF0; --c-primary-50:#F0F2FF; --c-primary-100:#DDE2FF; --c-primary-300:#A7B0FF; --c-primary-700:#3545D1;
+  /* 중립 */
+  --c-surface:#FFFFFF; --c-bg:#F5F6F8; --c-divider:#E5E8EF; --c-border:#D0D5DD; --c-disabled:#98A2B3;
+  --c-text-1:#191F28; --c-text-body:#344054; --c-text-2:#667085;
+  /* 덧붙임 글(예전 --faint): 문서의 비활성 #98A2B3은 흰 바탕 2.6:1, 예전 #8A94A6은 3.1:1이라 글자로 쓰면 기준 미달 → 흰 4.95 · 바탕 4.57:1 */
+  --c-text-3:#67717F;
+  --c-disabled-bg:#F2F4F7;
+  /* 뜻 색 (색만으로 알리지 않고 아이콘 · 글을 같이 쓴다) */
+  --c-success:#15805D; --c-warning:#B45309; --c-error:#C9363E; --c-info:#2563EB;
+  /* 글자 */
+  --fs-display:2rem; --fs-h1:1.625rem; --fs-h2:1.375rem; --fs-h3:1.125rem; --fs-body-lg:1rem; --fs-body:0.875rem; --fs-caption:0.75rem; --fs-btn:0.9375rem;
+  --lh-head:1.3; --lh-body:1.5; --lh-problem:1.75;
+  /* 여백 (0.25rem 단위) */
+  --sp-1:0.25rem; --sp-2:0.5rem; --sp-3:0.75rem; --sp-4:1rem; --sp-5:1.25rem; --sp-6:1.5rem; --sp-8:2rem; --sp-10:2.5rem; --sp-12:3rem; --sp-16:4rem;
+  --gutter:1.25rem; --section:1.5rem; --section-lg:2rem;
+  /* 모서리 */
+  --r-2xs:0.25rem; --r-xs:0.5rem; --r-btn:0.75rem; --r-card:1rem; --r-dlg:1.5rem; --r-full:62.4375rem;
+  /* 높이 (그림자) */
+  --e-0:none; --e-1:0 0.125rem 0.5rem rgba(15,23,42,.05); --e-2:0 0.5rem 1.5rem rgba(15,23,42,.10); --e-3:0 1rem 3rem rgba(15,23,42,.16);
+  --sh-card:var(--e-0); --sh-pop:var(--e-2); --sh-dlg:var(--e-3);
+  /* 단추 */
+  --btn-lg:3.25rem; --btn-md:3rem; --btn-sm:2.25rem;
+
+  /* 예전 이름 → 토큰 */
+  --brand:var(--c-primary); --accent:var(--c-primary); --accent-2:var(--c-primary-700); --accent-soft:var(--c-primary-50); --accent-line:var(--c-primary-100);
+  --page:var(--c-bg); --bg:var(--c-surface); --soft:#F0F2F5; --soft-2:#E9ECF1; --line:var(--c-divider); --line-2:var(--c-border);
+  --text:var(--c-text-1); --muted:var(--c-text-2); --faint:var(--c-text-3);
+  --ok:var(--c-success); --warn:var(--c-warning); --bad:var(--c-error);
+  --s-math:var(--c-primary); --m4:var(--c-primary);
+  --shadow:var(--e-0);
+}
+:root[data-theme="dark"]{
+  --c-primary:#4B5CF0; --c-primary-50:#262C4D; --c-primary-100:#323A66; --c-primary-300:#7F8AF5; --c-primary-700:#A5AEFF;
+  --c-surface:#1D2129; --c-bg:#111318; --c-divider:#343A46; --c-border:#4A5160; --c-disabled:#6B7280;
+  --c-text-1:#F5F6FA; --c-text-body:#D9DDE5; --c-text-2:#A8AFBD; --c-text-3:#939AAA; --c-disabled-bg:#262B35;
+  --c-success:#6FD3AC; --c-warning:#F2B66B; --c-error:#FF9FA3; --c-info:#8DB4FF;
+  --soft:#252A34; --soft-2:#2C323D; --m4:#7F8AF5;
+  --e-1:0 0.125rem 0.5rem rgba(0,0,0,.3); --e-2:0 0.5rem 1.5rem rgba(0,0,0,.45); --e-3:0 1rem 3rem rgba(0,0,0,.6);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --c-primary:#4B5CF0; --c-primary-50:#262C4D; --c-primary-100:#323A66; --c-primary-300:#7F8AF5; --c-primary-700:#A5AEFF;
+  --c-surface:#1D2129; --c-bg:#111318; --c-divider:#343A46; --c-border:#4A5160; --c-disabled:#6B7280;
+  --c-text-1:#F5F6FA; --c-text-body:#D9DDE5; --c-text-2:#A8AFBD; --c-text-3:#939AAA; --c-disabled-bg:#262B35;
+  --c-success:#6FD3AC; --c-warning:#F2B66B; --c-error:#FF9FA3; --c-info:#8DB4FF;
+  --soft:#252A34; --soft-2:#2C323D; --m4:#7F8AF5;
+  --e-1:0 0.125rem 0.5rem rgba(0,0,0,.3); --e-2:0 0.5rem 1.5rem rgba(0,0,0,.45); --e-3:0 1rem 3rem rgba(0,0,0,.6);
+}}
+
+/* ── 글자 ── */
+/* 제목 · 강조는 기본 글자색(--text = Primary Text), 카드 안 긴 글만 본문색(Body Text). 모든 글을 한꺼번에 바꾸면 어두운 띠 위 흰 제목까지 덮여서 좁혔다 */
+.v3-head h1,.v3-h1,.v3-sec-h h2{color:var(--c-text-1)}
+.v3-card p:not([class]),.v3-card li{color:var(--c-text-body)}
+.v3-head h1,.v3-h1{font-size:var(--fs-h1);font-weight:700;line-height:var(--lh-head)}
+.v3-sec-h h2{font-size:var(--fs-h3);font-weight:700;line-height:var(--lh-head)}
+.v3-head p{font-size:var(--fs-body-lg);line-height:var(--lh-body)}
+.v3-row b{font-weight:600}
+/* 바뀌는 숫자는 폭이 같은 숫자로 (타이머 · 공부 시간 · 통계 · 점수) */
+.v3-num,.v3-big,.tm-digits,.tm-ns-time,.tmx-clock,.gt-f-clock,.clock-chip,.wr-facts dd,.wr-bar em,.chg-sum b,.stat b,.stile-num,.ring-text b,.result-counts b,.bt-chip,.mw-item b,.v3-progress+small{font-variant-numeric:tabular-nums}
+
+/* ── 여백: 휴대폰 좌우 20 · 태블릿 28~32 · 구역 사이 24 · 카드 사이 16 ── */
+.v3{gap:var(--section)}
+.v3-cols,.v3-col{gap:var(--section)}
+.v3-grid2,.v3-grid3{gap:var(--sp-4)}
+@media (max-width:719px){ .v3{padding:var(--sp-5) var(--gutter) var(--sp-8);gap:var(--section)} }
+
+/* ── 단추: 주(Primary) · 보조(Secondary) · 테두리(Outline) · 글자만(Ghost) · 위험(Danger) · 비활성 · 불러오는 중 ──
+   높이 기본 48 · 큰 것 52 · 작은 것 보기 36(누르는 곳은 44), 모서리 12, 글자 15~16/600, 아이콘 간격 8 */
+/* 기본 높이 · 모서리 · 간격은 맨 앞 기본 규칙(.btn · .v3-btn)에서 바꿨다: 여기서 덮으면 화면마다 따로 정한 단추 모양(질문 보내기 둥근 단추 등)까지 덮인다 */
+.v3-btn{font-size:var(--fs-btn)}
+.v3-btn.lg,.btn.lg{min-height:var(--btn-lg);font-size:1rem}
+.v3-btn.sm,.btn.sm{min-height:var(--btn-sm);border-radius:var(--r-btn);position:relative}
+.v3-btn.sm::after,.btn.sm::after{content:"";position:absolute;left:0;right:0;top:50%;height:2.75rem;translate:0 -50%}
+@media (pointer:coarse){ .btn.sm{min-height:var(--btn-sm)} }
+.v3-btn.primary,.btn.primary{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.v3-btn.primary:hover:not(:disabled),.btn.primary:hover:not(:disabled){background:var(--c-primary-700);border-color:var(--c-primary-700);filter:none}
+:root[data-theme="dark"] .v3-btn.primary:hover:not(:disabled),:root[data-theme="dark"] .btn.primary:hover:not(:disabled){background:#5B6BF3;border-color:#5B6BF3}
+.v3-btn.soft,.v3-btn.secondary,.btn.secondary{background:var(--c-primary-50);border-color:transparent;color:var(--c-primary-700)}
+.v3-btn.soft:hover:not(:disabled),.v3-btn.secondary:hover:not(:disabled),.btn.secondary:hover:not(:disabled){background:var(--c-primary-100);filter:none}
+.btn.ghost,.btn.outline{background:var(--c-surface);border:1px solid var(--c-border);box-shadow:none;color:var(--c-text-1)}
+.btn.ghost:hover:not(:disabled),.btn.outline:hover:not(:disabled){background:var(--soft);filter:none}
+.v3-btn.ghost{background:none;border-color:transparent;color:var(--c-primary-700)}
+.v3-btn.ghost:hover:not(:disabled){background:var(--c-primary-50);filter:none}
+.v3-btn.danger,.btn.danger{background:var(--c-error);border-color:var(--c-error);color:#fff}
+.v3-btn.danger:hover:not(:disabled),.btn.danger:hover:not(:disabled){filter:brightness(.92)}
+.v3-btn:disabled,.btn:disabled,.v3-btn[aria-disabled="true"],.btn[aria-disabled="true"],.btn.primary:disabled{background:var(--c-disabled-bg);border-color:transparent;color:var(--c-disabled);opacity:1;box-shadow:none;cursor:not-allowed}
+.v3-btn[aria-busy="true"],.btn[aria-busy="true"]{cursor:progress;color:transparent!important;position:relative}
+.v3-btn[aria-busy="true"]::before,.btn[aria-busy="true"]::before{content:"";position:absolute;inset:0;margin:auto;width:1.125rem;height:1.125rem;border-radius:50%;border:0.125rem solid #fff;border-right-color:transparent;animation:ai-spin .8s linear infinite}
+.v3-btn:not(.primary):not(.danger)[aria-busy="true"]::before{border-color:var(--c-primary);border-right-color:transparent}
+
+/* ── 입력창: 모서리 12 · 높이 48 · 초점은 주색 테두리 + 연한 고리 ── */
+.field input:not([type=radio]):not([type=range]):not([type=checkbox]),.field select,.f input:not([type=checkbox]):not([type=radio]):not([type=range]),.f select,.gr-f input,.gr-f select{border-radius:var(--r-btn);border-color:var(--c-border)}
+.field input:not([type=radio]):not([type=range]):not([type=checkbox]),.field select{height:var(--btn-md)}
+.f input:not([type=checkbox]):not([type=radio]):not([type=range]),.f select{height:2.75rem}
+textarea{border-radius:var(--r-btn)}
+.field input:focus-visible,.field select:focus-visible,.f input:focus-visible,.f select:focus-visible,.gr-f input:focus-visible,.gr-f select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--c-primary);box-shadow:0 0 0 0.1875rem var(--c-primary-100)}
+.field input[aria-invalid="true"],.f input[aria-invalid="true"]{border-color:var(--c-error)}
+
+/* ── 카드: A 일반(흰 · 얇은 선) · B 브랜드 강조 · C 보조(옅은 바탕, 선 없음) · D 카드 없는 목록. 모서리 16 · 안쪽 16~20 · 그림자 없음 ── */
+.v3-card{border-radius:var(--r-card);box-shadow:var(--e-0);border-color:var(--c-divider)}
+.v3-card.brand{background:var(--c-primary-50);border-color:var(--c-primary-100)}
+.v3-card.sub{background:var(--soft);border-color:transparent}
+.v3-list{display:grid;gap:var(--sp-3)}
+.v3-tile{border-radius:var(--r-card)}
+
+/* ── 모서리 통일: 창 · 아래에서 올라오는 창 24, 보기 단추 안쪽 8 ── */
+.sheet,.quit-sheet,.ps,.wg-sheet,.xsheet,.lk,.hp-pop-box{border-radius:var(--r-dlg)}
+.jsh{border-radius:var(--r-dlg) var(--r-dlg) 0 0}
+@media (min-width:700px){ .jsh{border-radius:var(--r-dlg)} }
+@media (max-width:899px){ .sheet,.sheet.replan{border-radius:var(--r-dlg) var(--r-dlg) 0 0} }
+@media (max-width:719px){ .wg-sheet{border-radius:var(--r-dlg) var(--r-dlg) 0 0} }
+@media (max-width:640px){ .xsheet{border-radius:var(--r-dlg) var(--r-dlg) 0 0} }
+.v3-seg{border-radius:var(--r-btn)}
+.v3-seg>button,.v3-seg>a{border-radius:var(--r-xs)}
+.sheet,.quit-sheet,.ps,.wg-sheet,.xsheet,.lk{box-shadow:var(--e-3)}
+.ink-pop,.aq-menu{box-shadow:var(--e-2)}
+
+/* ── 아래 탭: 높이 64 + 안전 영역, 아이콘 24, 이름 12, 고른 탭은 주색 + 연한 바탕, 위 구분선 ── */
+:root{--tabs:4rem}
+.tabs{padding:0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom));border-top:1px solid var(--c-divider);background:var(--c-surface)}
+.tab{min-height:3.5rem;font-size:var(--fs-caption);gap:0.125rem;color:var(--c-text-2)}
+.tab .nav-ic{width:3.5rem;height:2rem}
+.tab .nav-ic .ic{width:1.5rem;height:1.5rem}
+.tab[aria-current="page"]{color:var(--c-primary-700);font-weight:600}
+.tab[aria-current="page"] .nav-ic{background:var(--c-primary-50)}
+@media (orientation:landscape) and (max-height:520px){ :root{--tabs:3rem} .tab{min-height:2.75rem;font-size:0.8125rem} .tab .nav-ic{width:2.5rem;height:1.75rem} }
+
+/* ── 위쪽 줄(휴대폰): 시각 조절 칩이 있으면 줄이 화면 밖으로 넘치던 것 → 좁으면 칩은 아이콘만 ── */
+@media (max-width:480px){ .clock-chip.manual>span{display:none} .clock-chip.manual{padding:0 0.625rem} }
 
 html{font-size:calc(var(--ui-scale,0.9)*100%)}
 .ic{width:var(--ic,1.25rem);height:var(--ic,1.25rem)}
@@ -10238,7 +10372,7 @@ ${r.answer()}`:""}`.slice(0,6e3)})}),i}var Up=["①","②","③","④","⑤"],jV
       </section>
       <p class="muted small">이 계정은 멘토 계정이에요. 공부(계획 · 학습)를 하려면 학생 계정을 따로 만들어 주세요.</p>
       <button class="btn ghost" data-logout>${$("logout",16)} 로그아웃</button>
-    </div>`}function Oq(){W.list=null,W.work=null,W.money=null,W.card=void 0,W.qid=null,W.detail=null,W.tutor=void 0,W.err=null}var JZ=()=>typeof matchMedia=="function"&&matchMedia("(prefers-color-scheme: dark)").matches;function zh(){let e=Tn().theme??"auto";return e==="auto"?JZ()?"dark":"light":e}function T4(){document.documentElement.dataset.theme=zh()}function Xy(){let e=zh()==="dark"?"light":"dark";Xc({...Tn(),theme:e}),T4()}var M4=()=>zh()==="dark"?"밝은 화면으로":"어두운 화면으로";var Uh=[],Hq="";function Bq(e){e!=="help"&&e!=="me"&&(Hq=e)}var _4=()=>Hq;function Nq(e,t,n=Date.now()){Uh.push({at:n,msg:String(e).slice(0,300),...t?{where:String(t).slice(0,120)}:{}}),Uh.length>20&&Uh.splice(0,Uh.length-20)}var QZ=()=>[...Uh];function zq(){window.addEventListener("error",e=>Nq(e.message||String(e.error),e.filename?`${e.filename.split("/").pop()}:${e.lineno}`:void 0)),window.addEventListener("unhandledrejection",e=>Nq(e.reason instanceof Error?e.reason.message:String(e.reason),"promise"))}function A4(e){return e.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,"[이메일]").replace(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g,"[토큰]").replace(/\b(sk|pk|sb|key)[-_][\w-]{12,}/gi,"[키]").replace(/(https?:\/\/[^\s?#]+)[?#][^\s]*/g,"$1").replace(/0\d{1,2}[- .]?\d{3,4}[- .]?\d{4}/g,"[전화번호]").replace(/\d{6,}/g,"[숫자]")}function Uq(e,t=QZ()){return{route:e.hash.match(/^#\/([\w-]+)/)?.[1]??"home",version:e.version,ua:A4(e.ua).slice(0,200),screen:`${e.width}×${e.height} @${e.dpr}x`,lang:e.lang,errors:t.slice(-20).map(n=>({at:n.at,msg:A4(n.msg),...n.where?{where:A4(n.where)}:{}}))}}var Kq="2026-12-14 13:52",Fh={ask:"문의",idea:"기능 제안",bug:"오류 신고"},ZZ={open:"접수",answered:"답변 완료",closed:"닫힘"},eee={ask:["예) 계획표 시간을 바꾸고 싶어요",'궁금한 점을 적어 주세요. 답변은 "내 문의"에서 볼 수 있어요.'],idea:["예) 영어 단어장이 있으면 좋겠어요","어떤 기능이 있으면 좋을지, 어떻게 쓰고 싶은지 적어 주세요."],bug:["예) 오답노트에서 사진이 안 보여요",'무엇을 하다가, 어떤 일이 생겼는지 적어 주세요. 예) 학습 → 수학 → 3번 문제에서 "제출"을 누르니 화면이 멈춤']},Ae={tab:"notice",kind:"ask",title:"",body:"",attach:!0,notices:null,mine:null,open:new Set,err:null,sending:!1},Wq="alzza.noticeSeen",Vq=()=>{try{return localStorage.getItem(Wq)??""}catch{return""}};function pc(e,t){Ae.tab=e,t&&(Ae.kind=t),Ae.err=null,e==="notice"&&(Ae.notices=null),e==="mine"&&(Ae.mine=null)}function Kh(){Ae.notices=null,Ae.mine=null,Ae.err=null}function Jy(){return Uq({hash:_4()?`#/${_4()}`:location.hash,version:Kq,ua:navigator.userAgent,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,lang:navigator.language})}function Gq(){if(le.err)return`<div class="sc-page">${en(le.err)}</div>`;let e=Ae.mine?.filter(s=>!s.reply_seen).length??0,t=`<div class="mode-seg gr-seg" role="tablist" aria-label="소식 · 도움">
+    </div>`}function Oq(){W.list=null,W.work=null,W.money=null,W.card=void 0,W.qid=null,W.detail=null,W.tutor=void 0,W.err=null}var JZ=()=>typeof matchMedia=="function"&&matchMedia("(prefers-color-scheme: dark)").matches;function zh(){let e=Tn().theme??"auto";return e==="auto"?JZ()?"dark":"light":e}function T4(){document.documentElement.dataset.theme=zh()}function Xy(){let e=zh()==="dark"?"light":"dark";Xc({...Tn(),theme:e}),T4()}var M4=()=>zh()==="dark"?"밝은 화면으로":"어두운 화면으로";var Uh=[],Hq="";function Bq(e){e!=="help"&&e!=="me"&&(Hq=e)}var _4=()=>Hq;function Nq(e,t,n=Date.now()){Uh.push({at:n,msg:String(e).slice(0,300),...t?{where:String(t).slice(0,120)}:{}}),Uh.length>20&&Uh.splice(0,Uh.length-20)}var QZ=()=>[...Uh];function zq(){window.addEventListener("error",e=>Nq(e.message||String(e.error),e.filename?`${e.filename.split("/").pop()}:${e.lineno}`:void 0)),window.addEventListener("unhandledrejection",e=>Nq(e.reason instanceof Error?e.reason.message:String(e.reason),"promise"))}function A4(e){return e.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,"[이메일]").replace(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g,"[토큰]").replace(/\b(sk|pk|sb|key)[-_][\w-]{12,}/gi,"[키]").replace(/(https?:\/\/[^\s?#]+)[?#][^\s]*/g,"$1").replace(/0\d{1,2}[- .]?\d{3,4}[- .]?\d{4}/g,"[전화번호]").replace(/\d{6,}/g,"[숫자]")}function Uq(e,t=QZ()){return{route:e.hash.match(/^#\/([\w-]+)/)?.[1]??"home",version:e.version,ua:A4(e.ua).slice(0,200),screen:`${e.width}×${e.height} @${e.dpr}x`,lang:e.lang,errors:t.slice(-20).map(n=>({at:n.at,msg:A4(n.msg),...n.where?{where:A4(n.where)}:{}}))}}var Kq="2026-12-14 14:23",Fh={ask:"문의",idea:"기능 제안",bug:"오류 신고"},ZZ={open:"접수",answered:"답변 완료",closed:"닫힘"},eee={ask:["예) 계획표 시간을 바꾸고 싶어요",'궁금한 점을 적어 주세요. 답변은 "내 문의"에서 볼 수 있어요.'],idea:["예) 영어 단어장이 있으면 좋겠어요","어떤 기능이 있으면 좋을지, 어떻게 쓰고 싶은지 적어 주세요."],bug:["예) 오답노트에서 사진이 안 보여요",'무엇을 하다가, 어떤 일이 생겼는지 적어 주세요. 예) 학습 → 수학 → 3번 문제에서 "제출"을 누르니 화면이 멈춤']},Ae={tab:"notice",kind:"ask",title:"",body:"",attach:!0,notices:null,mine:null,open:new Set,err:null,sending:!1},Wq="alzza.noticeSeen",Vq=()=>{try{return localStorage.getItem(Wq)??""}catch{return""}};function pc(e,t){Ae.tab=e,t&&(Ae.kind=t),Ae.err=null,e==="notice"&&(Ae.notices=null),e==="mine"&&(Ae.mine=null)}function Kh(){Ae.notices=null,Ae.mine=null,Ae.err=null}function Jy(){return Uq({hash:_4()?`#/${_4()}`:location.hash,version:Kq,ua:navigator.userAgent,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,lang:navigator.language})}function Gq(){if(le.err)return`<div class="sc-page">${en(le.err)}</div>`;let e=Ae.mine?.filter(s=>!s.reply_seen).length??0,t=`<div class="mode-seg gr-seg" role="tablist" aria-label="소식 · 도움">
     <button role="tab" data-hp-tab="notice" aria-selected="${Ae.tab==="notice"}">${$("note",16)} 공지사항</button>
     <button role="tab" data-hp-tab="write" aria-selected="${Ae.tab==="write"}">${$("chat",16)} 보내기</button>
     <button role="tab" data-hp-tab="mine" aria-selected="${Ae.tab==="mine"}">${$("book",16)} 내 문의${e?` <span class="hp-dot">${e}</span>`:""}</button></div>`,n=Ae.err?en(Ae.err):Ae.tab==="notice"?tee():Ae.tab==="mine"?see():ree();return`<div class="sc-page">${t}${n}</div>`}function tee(){return Ae.notices?Ae.notices.length?`<ol class="hp-list">${Ae.notices.map(e=>`<li class="block hp-item">
@@ -10942,7 +11076,7 @@ ${m}`;if(navigator.share)try{await navigator.share({title:"알짜 멤버십 부�
       ${$e.code==="keyin_not_ready"?'<p class="muted ck-alt-note">카드 직접 입력은 결제사 승인 뒤에 열려요. 위 버튼으로 같은 결제를 할 수 있어요.</p>':""}
     </form>
   </div>`}function PO(e,t,n){let s=AO($e.product);if(!s||!Js||$e.done)return;if($e.back){let c=$e.back;if($e.back=null,!c.ok){$e.err=c.message?`카드 등록이 끝나지 않았어요: ${c.message}`:"카드 등록을 취소했어요.",n();return}let u=null;try{u=JSON.parse(sessionStorage.getItem(a3)??"null"),sessionStorage.removeItem(a3)}catch{}if(!u||!c.authKey||!c.customerKey){$e.err="동의 내용을 다시 확인해 주세요. 처음부터 다시 결제해 주세요.",n();return}$e.agree=u,EO(()=>$D(s.id,c.authKey,c.customerKey,u),n);return}let r=e.querySelector("[data-ck-form]"),a=e.querySelector("[data-ck-pay]"),i=e.querySelector("[data-agree-all]"),o=()=>{i&&(i.checked=_O(s.once))};e.querySelectorAll("[data-card]").forEach(c=>c.addEventListener("input",()=>{let u=c.dataset.card;u==="number"&&(c.value=E5(c.value)),u==="exp"&&(c.value=T5(c.value)),(u==="pw2"||u==="birth")&&(c.value=c.value.replace(/\D/g,"")),$e.card[u]=c.value,$e.fields[u]&&(delete $e.fields[u],c.setAttribute("aria-invalid","false"),c.parentElement?.querySelector(".err")?.remove())})),e.querySelectorAll("[data-agree]").forEach(c=>c.addEventListener("change",()=>{$e.agree[c.dataset.agree]=c.checked,o()})),i?.addEventListener("change",()=>{$e.agree.pay=$e.agree.terms=$e.agree.renew=i.checked,$e.agree.payer==="student"&&($e.agree.guardian=i.checked),e.querySelectorAll("[data-agree]").forEach(c=>{c.checked=$e.agree[c.dataset.agree]??!1})}),e.querySelectorAll("input[name=payer]").forEach(c=>c.addEventListener("change",()=>{$e.agree.payer=c.value,n()}));let l=()=>{let c=$e.agree;return!c.pay||!c.terms?"결제 내용과 이용약관 · 환불 규정에 동의해 주세요.":!s.once&&!c.renew?"자동 갱신에 동의해 주세요.":c.payer==="student"&&!c.guardian?'만 19세 미만은 보호자 동의가 필요해요. 보호자가 결제하면 "보호자"를 골라 주세요.':""};r.addEventListener("submit",c=>{if(c.preventDefault(),$e.busy)return;let u=M5($e.card,Gn(),H4);if(!u.ok){$e.fields=u.errors,$e.err="",n(),e.querySelector('[aria-invalid="true"]')?.focus();return}let m=l();if(m){$e.err=m,$e.fields={},n();return}a.disabled=!0,EO(()=>yD(s.id,$e.card,$e.agree),n)}),e.querySelector("[data-ck-toss]")?.addEventListener("click",async c=>{let u=l();if(u){$e.err=u,n();return}let m=c.currentTarget;m.disabled=!0;try{sessionStorage.setItem(a3,JSON.stringify($e.agree)),await TD(s.id,t.user.name)}catch(h){$e.err=h.message,m.disabled=!1,n()}})}async function EO(e,t){$e.busy=!0,$e.err="",$e.code="",$e.fields={},t();try{$e.done=await e(),$e.card={number:"",exp:"",birth:"",pw2:""},Yr($e.done.battery),$e.done.coins!=null&&(le.coins=$e.done.coins),Ro().then(t)}catch(n){let s=n;$e.err=s.message,$e.code=s.code??"",$e.fields=s.fields??{}}finally{$e.busy=!1,t()}}var Hte={nap:"timer",wrong:"learn",sheet:"learn",review:"admin",me:"home",grades:"me",school:"me",help:"me",store:"home",admin:"me",checkout:"store",exams:"me"},Bte=["tutor","wrong","sheet","review","nap","me","grades","school","help","store","admin","checkout","exams"],zte=new Set(["tutor","setup","login","wrong","sheet","ask","review","timer","me","grades","school","help","store","admin","checkout","exams"]),qO=[{id:"home",label:"홈",icon:"home"},{id:"plan",label:"계획",icon:"calendar"},{id:"timer",label:"타이머",icon:"timer"},{id:"learn",label:"학습",icon:"book"},{id:"ask",label:"질문",icon:"chat"}],o3=[{tab:"queue",href:"tutor",label:"질문 대기",icon:"chat"},{tab:"work",href:"tutor/work",label:"내 답변",icon:"pen"},{tab:"money",href:"tutor/money",label:"수익",icon:"coin"},{tab:"me",href:"tutor/me",label:"내 정보",icon:"shield"}],l3=e=>o3.find(t=>t.href===e&&t.tab!=="queue")?.tab??"queue",DO=e=>e==="tutor"&&ga()?o3.find(t=>t.tab===l3(on)).label:OO[e],OO={home:"홈",plan:"계획",learn:"학습",wrong:"오답노트",ask:"질문",sheet:"빈칸 학습지",review:"운영자 검토",timer:"타이머",nap:"쪽잠",setup:"내 정보",me:"내 정보",grades:"성적 · 분석",school:"내 학교",help:"소식 · 도움",store:"알짜 상점",admin:"관리자",checkout:"결제",tutor:"멘토",exams:"학교 시험지 보내기"},_e=document.getElementById("app"),NO=window.matchMedia("(min-width: 900px)"),Zs=null,kc=!1,HO=null,p$=null;DI(()=>{Or(),tt()});function Or(){let e=vm(),t=Qe();if(e==="legacy"){A0(GT(window.ALZZA_DAYS));return}if(!t)return;let n=os();if(n){A0(VT(t,n));return}let s=WT(Uo(t,Dt().date),p$??void 0);p$=null,A0(s),!s.error&&s.result&&eo({days:s.days,completion:s.result.completion,from:t.startDate,...s.strategy?.source==="ai"?{strategy:s.strategy}:{}})}function IO(){let e=Qe(),t=os(),n=Dt().date,s=Uo(e,Dt().date),r=t?.strategy?cg(s,t.strategy):null,a=r?.source==="ai"?r:void 0;if(t&&n>=e.startDate&&t.days.some(i=>i.date<=n)){let i=Fe(n,1),o=ug(s,t.days,Us(),i,a);if(o.validation.ok){BO(o,i,a);return}}eo(null),Fc([]),p$=a??null,Or()}function BO(e,t,n){eo({days:e.days,completion:e.completion,from:t,...n?.source==="ai"?{strategy:n}:{}}),Fc(Us().filter(s=>s.date>=t)),Or()}function Ute(){let e=Qe(),t=os()?.strategy;if(!e||!t)return;let n=cg(Uo(e,Dt().date),t);return n.source==="ai"?n:void 0}function zO(){let e=Dt().date,t=KA(e);if(!t.length||!lI(e,t)){B("학습 화면에서 시험 범위를 먼저 골라 주세요. 범위 단원의 문제로 수준을 확인해요.");return}B(`수준 확인 ${t.length}문제를 준비했어요. 다 풀면 AI 선생님께 계획을 받을 수 있어요.`),ys("learn")}async function i3(e,t){let n=Qe();if(!n||sa())return!1;let s=t?"adjust":"plan";if(Il(s))return cr(s),!1;Aw(!0),tt();try{let r=Uo(n,Dt().date),a=t?await JA(r,os(),Us(),Dt().date,t):await QA(r,os(),Us(),Dt().date),{adopt:i}=a;return i.used==="rule"?(B(t?`조율한 전략을 쓸 수 없었어요. 지금 계획을 그대로 둘게요. ${i.reason??""}`.trim():i.reason??"AI 선생님의 전략을 쓸 수 없었어요."),a.kind==="fresh"&&!os()&&(ai("mine"),Or()),!1):(a.kind==="fresh"?(ai("mine"),eo(null),Fc([]),p$=i.strategy,Or(),B(i.reason??"AI 선생님이 짠 계획으로 바꿨어요."),e()):Sn={result:a.result,from:a.from,strategy:i.strategy,note:i.reason??(t?`요청대로 조율한 계획이에요. ${i.strategy.coach?.summary??""} 바뀌는 칸을 확인하고 적용해 주세요.`:"AI 선생님이 다시 짠 계획이에요. 바뀌는 칸을 확인하고 적용해 주세요.")},!0)}catch(r){return B(r instanceof ft?r.message:"AI 선생님께 연결하지 못했어요. 잠시 뒤 다시 해 주세요.","err"),!os()&&Qe()&&(ai("mine"),Or()),!1}finally{Aw(!1),tt(),Sn&&_e.querySelector("#replan-layer [data-apply], #replan-layer [data-close-replan]")?.focus()}}var Sn=null,vc=()=>vm()==="legacy"||!!Qe(),UO=/^#\/(parent|legal)\//,e0=MD(location.search);if(e0){MO(e0);try{history.replaceState(null,"",`${location.pathname}#/checkout/${encodeURIComponent(e0.product)}`)}catch{}}else if(!UO.test(location.hash)&&location.hash&&location.hash!=="#/home")try{history.replaceState(history.state,"",`${location.pathname}${location.search}#/home`)}catch{}var on=e0?`checkout/${e0.product}`:UO.test(location.hash)?location.hash.replace(/^#\/?/,""):"",Fte=["tutor","checkout","exams","store","me","help","timer","nap","school","sheet","ask","grades","admin","review"];function c3(){if(!ls())return"login";if(ga())return on==="help"?"help":"tutor";if(on.startsWith("checkout/"))return"checkout";if(on==="store/battery"||on==="store/coins")return"store";if(on==="ask/coins")return"ask";if(!Mi("plan_make")&&(on==="setup"||!vc()))return Fte.includes(on)?on:"setup";if(on==="setup"||!vc())return"setup";if(on==="login"||!on)return"home";if(on==="books"||on==="make")return"learn";let e=on.split("/")[0];return qO.some(t=>t.id===e)||Bte.includes(e)?e:"home"}var h$=0;function ys(e){on=e;try{history.pushState(null,"","#/"+e),h$++}catch{}tt({focus:!0})}document.addEventListener("click",e=>{let t=e.target.closest('a[href^="#/"]');t&&(e.preventDefault(),ys(t.getAttribute("href").slice(2)))});var jO=()=>{let e=Math.floor(Xr()/60);return e>=60?`${Math.floor(e/60)}시간 ${e%60}분`:`${e}분`},FO=()=>`<span class="study-chip" data-study-chip role="status" aria-label="오늘 공부 시간 ${jO()}" title="오늘 공부 시간 (문제 풀이 + 타이머)">${$("clock",15)}<small>오늘</small><b>${jO()}</b></span>`;window.addEventListener("alzza:study",()=>{let e=document.querySelector("[data-study-chip]");e&&(e.outerHTML=FO())});function Kte(e){return`<span class="presence" data-presence${e?"":" hidden"} role="status" aria-live="off">${e?KO(e):""}</span>`}var KO=e=>`<i aria-hidden="true"></i><b>${e.online}</b>명 같이 공부 중${e.solving?`<small> · 문제 푸는 중 ${e.solving}</small>`:""}`;XL(e=>{let t=document.querySelector("[data-presence]");t&&(t.hidden=!e,t.innerHTML=e?KO(e):"")});function Wte(e,t,n){if(ga())return Vte(e,t,n);let s=t.user,r=i=>qO.map(o=>`
-    <a class="${i}" href="#/${o.id}"${o.id===e||o.id==="timer"&&e==="nap"||o.id==="learn"&&(e==="wrong"||e==="sheet")?' aria-current="page"':""}><span class="nav-ic">${$(o.icon,22)}</span><span>${o.label}</span></a>`).join(""),a=e==="setup"||t.clock.real?"":`<button class="clock-chip${t.clock.real?"":" manual"}" data-clock aria-haspopup="dialog"
+    <a class="${i}" href="#/${o.id}"${o.id===e||o.id==="timer"&&e==="nap"||o.id==="learn"&&(e==="wrong"||e==="sheet")?' aria-current="page"':""}><span class="nav-ic">${$(o.icon,24)}</span><span>${o.label}</span></a>`).join(""),a=e==="setup"||t.clock.real?"":`<button class="clock-chip${t.clock.real?"":" manual"}" data-clock aria-haspopup="dialog"
       aria-label="시각 조절 열기. 현재 기준 ${t.clock.real?"실제 시각":"직접 고른 시각"} ${D0(t.clock)}">
       ${$("clock",16)}<span>${D0(t.clock)}</span>${t.clock.real?"":"<em>조절됨</em>"}</button>`;return`
   <a class="skip" href="#view">본문으로 건너뛰기</a>
